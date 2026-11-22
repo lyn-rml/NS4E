@@ -107,7 +107,7 @@ erDiagram
         bigint equipment_id FK "nullable"
         bigint location_node_id FK "nullable"
         string event_type
-        string anomaly_type
+        string anomaly_type "energie | mission | equipement | capteur"
         datetime detected_at
     }
 
@@ -190,7 +190,7 @@ Une entreprise a exactement un administrateur (`COMPANY.admin_id`). Un même uti
 
 Une entreprise possède une à plusieurs zones (`COMPANY` vers `LOCATION_NODE`). Une zone a `node_type = zone` et `parent_id` nul. Une zone possède zéro à plusieurs stations. Chaque station a exactement une zone parente, de la même entreprise, et n'a pas d'enfant. `node_type` ne vaut que `zone` ou `station`.
 
-`mission` est un texte nullable. Une zone et une station peuvent chacune en avoir un. Le texte décrit le rôle du nœud. Il ne porte ni seuil ni valeur. L'anomalie vient d'un besoin activé non tenu, ou d'un seuil de capteur franchi.
+`mission` est un texte nullable. Une zone et une station peuvent chacune en avoir un. Le texte décrit le rôle du nœud. Il ne porte ni seuil ni valeur. `EVENT.anomaly_type` vaut `energie`, `mission`, `equipement` ou `capteur`.
 
 Un besoin opérationnel est une ligne de `NODE_REQUIREMENT`. Exemple : débit `>=` 80 m³/h. `metric` reprend une grandeur mesurée : `temperature`, `puissance_electrique`, `debit`, `pression`, `occupation` ou `vibration`. `operator` vaut `>=`, `<=`, `>`, `<` ou `=`. `enabled` dit si le besoin compte. La valeur observée est calculée par l'application à partir des capteurs du nœud et de ses équipements. Une série de pompes, par exemple, se juge sur les débits de ces capteurs. Le diagramme ne décrit pas la formule.
 
@@ -249,7 +249,14 @@ Une zone emporte aussi ses stations : missions, besoins, équipements, capteurs 
 
 Deuxième envoi, les signaux : `SENSOR_HISTORY.payload_value` et `measured_at` de ces capteurs.
 
-L'agent rend deux familles d'anomalie. La surconsommation : la consommation du nœud ou d'une machine dépasse sa référence ou sa cible. La mission ou la panne : un besoin activé est faux, ou un seuil est franchi, y compris un capteur `degrade`. La cause est le capteur, et l'équipement s'il est porté par une machine.
+L'agent classe chaque anomalie dans `EVENT.anomaly_type` :
+
+- `energie` : la consommation du nœud ou d'une machine dépasse sa référence ou sa cible.
+- `mission` : un besoin activé est faux.
+- `equipement` : le comportement d'une machine s'écarte du fonctionnement attendu.
+- `capteur` : la mesure est incohérente, manquante, ou le capteur est `degrade`.
+
+La cause est le capteur, et l'équipement quand le capteur est posé sur une machine.
 
 Le retour s'écrit dans les tables déjà prévues. `EVENT` porte le nœud ou l'équipement, `event_type` et `anomaly_type`. `EVENT_SENSOR_VALUE` garde les signaux retenus comme cause. Si une action est possible sans rendre un besoin activé faux, `SYSTEM_BEHAVIOR` enregistre la commande de l'`ACTUATOR`, et `BEHAVIOR_TARGET` les équipements visés. Éteindre est une commande présente dans `ACTUATOR.configuration`, par exemple `OFF`.
 
@@ -263,3 +270,4 @@ Ces règles sont décidées. Le diagramme ne les impose pas à lui seul ; MySQL 
 - **Besoin.** `metric` est une grandeur mesurée. `operator` vaut `>=`, `<=`, `>`, `<` ou `=`. Le calcul de la valeur observée est hors du schéma.
 - **Énergie.** Sur `ENERGY_OBJECTIVE` et sur `ENERGY_BASELINE`, exactement une des deux clés : `(location_node_id IS NULL) <> (equipment_id IS NULL)`. `indicator` vaut `energie` ou `puissance_moyenne`. La cible et la référence se comparent quand ce texte et le périmètre coïncident.
 - **Seuil.** `severity` vaut `info`, `warning` ou `critical`. `operator` vaut `>=`, `<=`, `>`, `<` ou `=`.
+- **Anomalie.** `anomaly_type` vaut `energie`, `mission`, `equipement` ou `capteur`.
