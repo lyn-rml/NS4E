@@ -1,6 +1,6 @@
 # Modèle de données NS4E
 
-Cible de persistance : **MySQL 8.4**, moteur **InnoDB**.
+Cible de persistance : **PostgreSQL**.
 
 L'exigence 1 couvre la modélisation et la configuration d'une entreprise virtuelle. La génération des mesures, la détection d'anomalies et l'exécution des décisions sont prévues par les exigences suivantes : leurs tables sont dans le diagramme, hors du périmètre de configuration.
 
@@ -262,7 +262,7 @@ Le retour s'écrit dans les tables déjà prévues. `EVENT` porte le nœud ou l'
 
 ## Contraintes
 
-Ces règles sont décidées. Le diagramme ne les impose pas à lui seul ; MySQL les portera dans le schéma.
+Ces règles sont décidées. Le diagramme ne les impose pas à lui seul ; PostgreSQL les portera dans le schéma.
 
 - **Capteur.** Exactement une des deux clés : `(location_node_id IS NULL) <> (equipment_id IS NULL)`. Le nœud, s'il est renseigné, est une zone ou une station.
 - **Hiérarchie.** Une zone a `parent_id` nul. Une station a pour parent une zone de la même entreprise. Une station n'a pas d'enfant. `node_type` vaut `zone` ou `station`.

@@ -37,8 +37,8 @@ Ce scénario valide la chaîne de bout en bout. La même chaîne vaut pour d'aut
 | --- | --- |
 | Angular | Configuration, visualisation, simulation |
 | FastAPI | API et règles métier |
-| MySQL 8.4, InnoDB | Configurations, mesures, décisions |
-| Simulateur Python | Mesures virtuelles et anomalies injectées |
+| PostgreSQL | Configurations, mesures, décisions |
+| Simulateur Java | Mesures virtuelles et anomalies injectées |
 | MQTT | Mesures et commandes entre le simulateur et les agents |
 
 Six agents se suivent : perception, diagnostic neuronal, raisonnement symbolique, optimisation, exécution, supervision. La supervision renvoie vers la perception.
@@ -64,4 +64,4 @@ La cible et la référence sont une consommation simple : énergie en kWh, ou pu
 
 Le modèle conceptuel est écrit dans `Database.md`. 
 
-Ordre retenu : figer le schéma MySQL, construire la configuration web, puis le simulateur et l'agent de perception. Les données accumulées serviront ensuite au diagnostic.
+Ordre retenu : figer le schéma PostgreSQL, construire la configuration web, puis le simulateur Java et l'agent de perception. Les données accumulées serviront ensuite au diagnostic.
