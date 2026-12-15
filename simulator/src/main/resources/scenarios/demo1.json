@@ -1,0 +1,11 @@
+{
+  "description": "Démo 1, une pompe de trop : 2 pompes suffisent ; la pompe 3 démarre à t = 4 min (fin de la phase de référence).",
+  "initial": {
+    "Pompe 1": "ON",
+    "Pompe 2": "ON",
+    "Pompe 3": "OFF"
+  },
+  "events": [
+    { "at": "PT4M", "equipment": "Pompe 3", "command": "ON" }
+  ]
+}

@@ -1,0 +1,12 @@
+# Local secrets: credentials for the database and, later, other services.
+.env
+# MQTT accounts file, generated from .env by mqtt/create-passwords.sh.
+mqtt/passwd
+
+# Python: virtual environment, compiled files, test cache (all rebuilt locally).
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Java: Maven build output (rebuilt by `mvn package`).
+simulator/target/

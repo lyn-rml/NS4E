@@ -5,16 +5,22 @@ If a rule conflicts with a request, stop and ask me before doing anything.
 
 ---
 
-## 1. The PDF is the source of truth
+## 1. The project brief (.docx) is the source of truth
 
-- The project specification is in the PDF: `docs/ns4e.pdf` <!-- TODO: put the real path/name here -->
+- The project specification is the Word file in the `docs/` folder:
+  `docs/Fiche_Sujet_UV61_SOIA_2026-2027_Efficience_Energetique_NeuroSymbolique(1).docx`
+- Accepted deviation, decided by the student: the physical Arduino maquette (Fiche, Livrables ii) is
+  replaced by a virtual Java simulator, because the hardware is not available. Sensors are simulated,
+  which Fiche, Description du sujet, Objectifs (puce 5) allows ("simulés ou réels").
+- The project is for **1 student**. The Fiche says both "les deux élèves" and "Nombre d'élèves visé : 1";
+  1 is the decision.
+- LangGraph is approved as the agent orchestration tool (Python).
 - Read it before starting any new feature, and re-check it when unsure.
-- Never add, remove or change a feature in a way that contradicts the PDF.
-- When you reference the PDF, cite the section or page (e.g. "PDF §3.2, p.7").
-- If the PDF is unclear, incomplete, or seems to contradict itself → **ask me**, don't guess.
-- If you think the PDF is wrong or could be improved, say so and explain why, but
+- Never add, remove or change a feature in a way that contradicts the brief.
+- When you reference the brief, cite its section (e.g. "Fiche, Objectifs §5").
+- If the brief is unclear, incomplete, or seems to contradict itself → **ask me**, don't guess.
+- If you think the brief is wrong or could be improved, say so and explain why, but
   do not implement your idea until I approve it.
-
 ## 2. Ask questions first
 
 - Before writing code for a new task, ask me the questions you need answered

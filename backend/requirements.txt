@@ -1,0 +1,25 @@
+# Python packages of the NS4E backend.
+# Exact versions ("==") so every machine installs the same code.
+# Install:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# API framework and the server that runs it
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+
+# Database: Python classes <-> tables, and the PostgreSQL driver
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
+
+# Settings read from the .env file
+pydantic-settings==2.16.4
+
+# Login: access tokens and password hashes (used from sub-step 2.3)
+PyJWT==2.15.1
+bcrypt==5.1.0
+
+# MQTT client of the perception service (step 6): the Python twin of the simulator's Java Paho
+paho-mqtt==2.2.0
+
+# Tests (httpx2 is the HTTP client Starlette's TestClient now expects)
+pytest==9.2.0
+httpx2==2.18.1

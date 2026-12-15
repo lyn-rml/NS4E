@@ -1,0 +1,20 @@
+# acl: who may publish (write) and receive (read) which topics.
+#
+# "+" matches exactly ONE level, so these patterns only accept the 7-level topics
+# of the NS4E convention:  ns4e/{company}/{zone}/{station}/{equipment}/{id}/{kind}
+# A right that is not written here is denied. The user names must match .env
+# (MQTT_SIMULATOR_USER, MQTT_BACKEND_USER); mqtt/create-passwords.sh checks it.
+
+# Java simulator (Démo step 5): sends measurements and acknowledgements,
+# receives commands. It can never send a command itself.
+user ns4e-simulator
+topic write ns4e/+/+/+/+/+/data
+topic write ns4e/+/+/+/+/+/ack
+topic read  ns4e/+/+/+/+/+/cmd
+
+# Backend: perception service and agents (Démo steps 6 to 9): receives
+# measurements and acknowledgements, sends commands. It can never fake a measurement.
+user ns4e-backend
+topic read  ns4e/+/+/+/+/+/data
+topic read  ns4e/+/+/+/+/+/ack
+topic write ns4e/+/+/+/+/+/cmd

@@ -89,3 +89,17 @@
 | US-48 | Je veux savoir si une anomalie a été résolue. |
 | US-49 | Je veux évaluer l'efficacité des décisions du système. |
 | US-50 | Je veux consulter un rapport de performance énergétique. |
+
+## Epic 9 — Méthodologie générique et connaissances (ajoutée depuis la Fiche)
+
+Source : Fiche, Description du sujet, Objectifs et Compétences. Ces stories ne figurent pas dans le backlog V0.
+
+| ID | User Story | Source (Fiche) |
+|---|---|---|
+| US-51 | Je veux choisir le secteur industriel de mon entreprise, pour démarrer avec un diagnostic type de ce secteur. | Objectifs, puces 2 et 3 |
+| US-52 | Je veux classer chaque procédé de ma zone ou station comme continu ou discontinu. | Objectifs, puce 2 |
+| US-53 | Je veux que le système regroupe les équipements qui ont une signature de consommation semblable. | Approche (clusterisation) |
+| US-54 | Je veux importer des historiques de mesures réelles (compteurs, supervision) à la place du simulateur. | Matériel (données réelles ou simulées), Objectif 5 |
+| US-55 | Je veux que les options d'optimisation soient calculées par un solveur sous contraintes de mission, pour pouvoir les vérifier. | Objectifs, puce 4 |
+| US-56 | Je veux consulter les règles métier et les contraintes modélisées pour mon entreprise. | Compétences (modélisation de connaissances métier) |
+| US-57 | Je veux obtenir un état des lieux énergétique au format de l'audit ISO 50002-1. | Objectifs, puce 1 ; Références (ISO 50002-1) |
