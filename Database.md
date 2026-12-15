@@ -1,6 +1,8 @@
 # Modèle de données NS4E
 
-Cible de persistance : **PostgreSQL**.
+Cible de persistance : **PostgreSQL**. Le schéma est dans [db/schema.sql](db/schema.sql).
+
+Écarts de nommage dans le schéma : la table `USER` s'appelle `app_user` (`user` est réservé en PostgreSQL). `SENSOR` reçoit `name` et `unit` pour l'affichage dans l'interface et la publication MQTT.
 
 L'exigence 1 couvre la modélisation et la configuration d'une entreprise virtuelle. La génération des mesures, la détection d'anomalies et l'exécution des décisions sont prévues par les exigences suivantes : leurs tables sont dans le diagramme, hors du périmètre de configuration.
 
@@ -77,7 +79,9 @@ erDiagram
         bigint id PK
         bigint location_node_id FK "zone ou station, exactement une des deux"
         bigint equipment_id FK "exactement une des deux"
+        string name
         string measured_quantity "temperature | puissance_electrique | debit | pression | occupation | vibration"
+        string unit
         string behavior "periodique | evenementiel | interrogation | degrade"
     }
 

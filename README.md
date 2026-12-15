@@ -62,6 +62,8 @@ La cible et la référence sont une consommation simple : énergie en kWh, ou pu
 
 ## État
 
-Le modèle conceptuel est écrit dans `Database.md`. 
+Les objectifs de la fiche sujet sont recadrés autour du simulateur virtuel dans [OBJECTIFS.md](OBJECTIFS.md). Il remplace la maquette Arduino prévue à l'origine.
 
-Ordre retenu : figer le schéma PostgreSQL, construire la configuration web, puis le simulateur Java et l'agent de perception. Les données accumulées serviront ensuite au diagnostic.
+Étape 1 faite : le schéma PostgreSQL est dans [db/schema.sql](db/schema.sql), avec le jeu de démonstration de la station de pompage ([db/seed_demo.sql](db/seed_demo.sql)) et des tests de contraintes. Lancer `db/tests/run.sh` (PostgreSQL 14 ou plus, variables `PG*` pour la connexion).
+
+Suite : configuration web (FastAPI + Angular), puis le simulateur Java et l'agent de perception. Les données accumulées serviront ensuite au diagnostic.
